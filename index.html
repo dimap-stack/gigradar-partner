@@ -564,4 +564,144 @@
   </div>
 </section>
 
-<!-- Sections 6-15 will be appended -->
+<!-- ═══════════════════════════════════
+  SECTION 6 — INTERACTIVE EARNINGS CALCULATOR
+═══════════════════════════════════ -->
+<section id="calculator" class="py-24 md:py-32 bg-white section-rule">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 lg:px-10">
+    <div class="text-center mb-4"><span class="eyebrow">Calculator</span></div>
+    <h2 class="text-4xl md:text-[3.25rem] font-extrabold text-[rgb(45,51,61)] text-center leading-[1.12] mb-4 tracking-tight">
+      Run <span class="gradient-text">your numbers.</span>
+    </h2>
+    <p class="text-[rgb(55,65,80)] text-center text-[17px] mb-12 max-w-xl mx-auto leading-relaxed">
+      Move the sliders. See what your intros are worth.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+      <!-- LEFT: Inputs -->
+      <div class="space-y-8 reveal-left">
+
+        <!-- Track toggle -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[rgb(90,100,115)] mb-3">Track</p>
+          <div class="grid grid-cols-3 gap-3">
+            <button class="calc-pill" :class="track === 'saas' && 'active'" @click="track = 'saas'">SaaS</button>
+            <button class="calc-pill" :class="track === 'dfy' && 'active'" @click="track = 'dfy'">DFY</button>
+            <button class="calc-pill" :class="track === 'both' && 'active'" @click="track = 'both'">Both</button>
+          </div>
+        </div>
+
+        <!-- Volume slider -->
+        <div>
+          <div class="flex justify-between items-baseline mb-3">
+            <p class="text-[15px] text-[rgb(55,65,80)]">Realistic qualified intros per month</p>
+            <span class="text-3xl font-extrabold text-[var(--accent)] tabular-nums" x-text="introsPerMonth"></span>
+          </div>
+          <input type="range" class="calc-slider" min="1" max="10" step="1"
+            x-model.number="introsPerMonth"
+            :style="'--pct:' + ((introsPerMonth - 1) / 9 * 100) + '%'">
+          <div class="flex justify-between text-xs text-[rgb(90,100,115)] mt-2">
+            <span>1</span><span>10</span>
+          </div>
+        </div>
+
+        <!-- Tier mix slider (DFY or Both) -->
+        <div x-show="track === 'dfy' || track === 'both'" x-transition.duration.200ms>
+          <div class="flex justify-between items-baseline mb-3">
+            <p class="text-[15px] text-[rgb(55,65,80)]">% of clients in Growth tier ($20K+/mo profit)</p>
+            <span class="text-xl font-bold text-[var(--accent)]" x-text="growthPct + '%'"></span>
+          </div>
+          <input type="range" class="calc-slider" min="0" max="100" step="5"
+            x-model.number="growthPct"
+            :style="'--pct:' + growthPct + '%'">
+          <div class="flex justify-between text-xs text-[rgb(90,100,115)] mt-2">
+            <span>0% Growth</span><span>100% Growth</span>
+          </div>
+        </div>
+
+        <!-- Track split slider (Both only) -->
+        <div x-show="track === 'both'" x-transition.duration.200ms>
+          <div class="flex justify-between items-baseline mb-3">
+            <p class="text-[15px] text-[rgb(55,65,80)]">% of referrals going to DFY vs SaaS</p>
+            <span class="text-xl font-bold text-[var(--accent)]" x-text="dfySplit + '% DFY / ' + (100 - dfySplit) + '% SaaS'"></span>
+          </div>
+          <input type="range" class="calc-slider" min="0" max="100" step="5"
+            x-model.number="dfySplit"
+            :style="'--pct:' + dfySplit + '%'">
+          <div class="flex justify-between text-xs text-[rgb(90,100,115)] mt-2">
+            <span>All SaaS</span><span>All DFY</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: Outputs -->
+      <div class="space-y-5 reveal-right">
+
+        <!-- Card 1: Year One (biggest) -->
+        <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-6 md:p-8" style="box-shadow: 0 8px 32px rgba(33,107,239,0.08);">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-2">Year One Earnings</p>
+          <p class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight calc-output-num gradient-text"
+             x-text="fmt(totalY1())"></p>
+          <p class="text-[rgb(90,100,115)] text-sm mt-2">Cash upfront + 12 month recurring tail</p>
+        </div>
+
+        <!-- Card 2: Year Two -->
+        <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[rgb(90,100,115)] mb-1">Year Two Recurring</p>
+          <p class="text-2xl md:text-3xl font-extrabold tracking-tight calc-output-num text-[rgb(45,51,61)]"
+             x-text="fmt(totalY2())"></p>
+          <p class="text-[rgb(90,100,115)] text-xs mt-1">Pure passive income on existing referrals</p>
+        </div>
+
+        <!-- Card 3: Expected Closes -->
+        <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[rgb(90,100,115)] mb-1">Expected Closes</p>
+          <p class="text-2xl md:text-3xl font-extrabold tracking-tight calc-output-num text-[rgb(45,51,61)]">
+            <span x-text="Math.round(expectedCloses() * 10) / 10"></span> <span class="text-base font-medium text-[rgb(90,100,115)]">referrals/year</span>
+          </p>
+          <p class="text-[rgb(90,100,115)] text-xs mt-1">From your intros, at our 40% close rate</p>
+        </div>
+
+        <!-- Card 4: Time to First Payout -->
+        <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[rgb(90,100,115)] mb-1">Time to First Payout</p>
+          <p class="text-2xl md:text-3xl font-extrabold tracking-tight text-[rgb(45,51,61)]">~30 days</p>
+          <p class="text-[rgb(90,100,115)] text-xs mt-1">After your first qualified intro signs</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bar chart: Y1 vs Y2 vs Y3 -->
+    <div class="mt-12 reveal">
+      <div class="flex items-end justify-center gap-8 h-48">
+        <div class="flex flex-col items-center">
+          <p class="text-sm font-bold text-[rgb(45,51,61)] mb-2" x-text="fmt(totalY1())"></p>
+          <div class="w-20 md:w-28 earnings-bar rounded-t-lg"
+               :style="'height:' + Math.max(Math.min(totalY1() / 120000 * 100, 100), 5) + '%; background: linear-gradient(180deg, #5DADFD, #1852D3);'"></div>
+          <p class="text-xs text-[rgb(90,100,115)] mt-2">Year 1</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <p class="text-sm font-bold text-[rgb(45,51,61)] mb-2" x-text="fmt(totalY2())"></p>
+          <div class="w-20 md:w-28 earnings-bar rounded-t-lg"
+               :style="'height:' + Math.max(Math.min(totalY2() / 120000 * 100, 100), 5) + '%; background: var(--accent-lt);'"></div>
+          <p class="text-xs text-[rgb(90,100,115)] mt-2">Year 2</p>
+        </div>
+        <div class="flex flex-col items-center">
+          <p class="text-sm font-bold text-[rgb(45,51,61)] mb-2" x-text="fmt(totalY2() * 1.1)"></p>
+          <div class="w-20 md:w-28 earnings-bar rounded-t-lg"
+               :style="'height:' + Math.max(Math.min(totalY2() * 1.1 / 120000 * 100, 100), 5) + '%; background: var(--accent-dim); border: 1px solid var(--accent-border);'"></div>
+          <p class="text-xs text-[rgb(90,100,115)] mt-2">Year 3 (est.)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic callout -->
+    <p class="text-[rgb(55,65,80)] text-[17px] mt-8 text-center reveal" x-text="calloutText()"></p>
+
+  </div>
+</section>
+
+<!-- Sections 7-15 will be appended -->
