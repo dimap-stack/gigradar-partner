@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Dashboard | GigRadar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../gigradar.css">
+</head>
+<body class="bg-[#f8fafc]" x-data="{ sidebarOpen: false }">
+
+  <!-- Demo Banner -->
+  <div class="bg-[var(--accent)] text-white text-center text-sm py-2.5 font-medium relative z-50">
+    This is a demo dashboard. <a href="/#apply" class="underline font-bold ml-1">Apply to get your own.</a>
+  </div>
+
+  <div class="flex min-h-screen">
+
+    <!-- ═══════════════════════════════════
+         SIDEBAR — Desktop (always visible)
+         ═══════════════════════════════════ -->
+    <aside class="hidden md:flex flex-col dash-sidebar">
+      <!-- Logo -->
+      <div class="p-6">
+        <div class="flex items-center gap-2.5">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.15)"/>
+            <path d="M16 6L26 12V20L16 26L6 20V12L16 6Z" fill="white" fill-opacity="0.9"/>
+            <path d="M16 6L26 12L16 18L6 12L16 6Z" fill="white"/>
+          </svg>
+          <span class="text-lg font-bold text-white tracking-tight">GigRadar</span>
+        </div>
+      </div>
+
+      <!-- Partner Info -->
+      <div class="px-6 pb-2">
+        <p class="text-white font-semibold text-sm">Alex Rivera</p>
+        <span class="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-blue-200 px-2 py-0.5 rounded-full">Partner</span>
+      </div>
+
+      <div class="border-t border-white/10 my-4 mx-6"></div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-0">
+        <!-- Overview (active) -->
+        <a href="#" class="dash-nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+        <!-- Referrals -->
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Referrals
+        </a>
+        <!-- Commissions -->
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Commissions
+        </a>
+        <!-- Assets -->
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Assets
+        </a>
+        <!-- Settings -->
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Bottom Help -->
+      <div class="px-6 pb-6">
+        <div class="border-t border-white/10 pt-4">
+          <p class="text-xs text-blue-200/60 mb-1">Need help?</p>
+          <a href="#" class="text-sm text-blue-200 hover:text-white font-medium transition-colors">Message Yulia</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════
+         SIDEBAR — Mobile Overlay
+         ═══════════════════════════════════ -->
+    <!-- Backdrop -->
+    <div x-show="sidebarOpen" x-transition:enter="transition-opacity ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition-opacity ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="fixed inset-0 bg-black/40 z-40 md:hidden" @click="sidebarOpen = false" x-cloak></div>
+
+    <!-- Mobile Sidebar Panel -->
+    <aside x-show="sidebarOpen" x-transition:enter="transition-transform ease-out duration-200" x-transition:enter-start="-translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition-transform ease-in duration-150" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full" class="fixed inset-y-0 left-0 w-[260px] z-50 flex flex-col dash-sidebar md:hidden" x-cloak>
+      <!-- Close button -->
+      <button @click="sidebarOpen = false" class="absolute top-4 right-4 text-white/60 hover:text-white">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Logo -->
+      <div class="p-6">
+        <div class="flex items-center gap-2.5">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="rgba(255,255,255,0.15)"/>
+            <path d="M16 6L26 12V20L16 26L6 20V12L16 6Z" fill="white" fill-opacity="0.9"/>
+            <path d="M16 6L26 12L16 18L6 12L16 6Z" fill="white"/>
+          </svg>
+          <span class="text-lg font-bold text-white tracking-tight">GigRadar</span>
+        </div>
+      </div>
+
+      <!-- Partner Info -->
+      <div class="px-6 pb-2">
+        <p class="text-white font-semibold text-sm">Alex Rivera</p>
+        <span class="inline-block mt-1 text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-blue-200 px-2 py-0.5 rounded-full">Partner</span>
+      </div>
+
+      <div class="border-t border-white/10 my-4 mx-6"></div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-0">
+        <a href="#" class="dash-nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Referrals
+        </a>
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Commissions
+        </a>
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          Assets
+        </a>
+        <a href="#" class="dash-nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Bottom Help -->
+      <div class="px-6 pb-6">
+        <div class="border-t border-white/10 pt-4">
+          <p class="text-xs text-blue-200/60 mb-1">Need help?</p>
+          <a href="#" class="text-sm text-blue-200 hover:text-white font-medium transition-colors">Message Yulia</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ═══════════════════════════════════
+         MAIN CONTENT
+         ═══════════════════════════════════ -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Header -->
+      <header class="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-[rgb(214,222,233)]">
+        <button @click="sidebarOpen = true" class="p-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgb(45,51,61)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="text-sm font-semibold text-[rgb(45,51,61)]">Partner Dashboard</span>
+        <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+          <path d="M16 6L26 12V20L16 26L6 20V12L16 6Z" fill="white" fill-opacity="0.9"/>
+          <path d="M16 6L26 12L16 18L6 12L16 6Z" fill="white"/>
+        </svg>
+      </header>
+
+      <!-- Page Content -->
+      <main class="flex-1 p-6 md:p-8 overflow-y-auto">
+
+        <!-- Top Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6">
+          <h1 class="text-2xl font-bold text-[rgb(45,51,61)]">Overview</h1>
+          <p class="text-sm text-[rgb(90,100,115)] mt-1 sm:mt-0">Mar 10 to Apr 9, 2026</p>
+        </div>
+
+        <!-- ═══════════════════════════════
+             METRIC CARDS (4 cards)
+             ═══════════════════════════════ -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <!-- Clicks This Month -->
+          <div class="dash-metric-card">
+            <p class="text-sm text-[rgb(90,100,115)] mb-1">Clicks This Month</p>
+            <div class="flex items-end gap-2">
+              <p class="text-2xl font-bold text-[rgb(45,51,61)]">247</p>
+              <span class="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full mb-0.5">+12%</span>
+            </div>
+          </div>
+          <!-- Leads Booked -->
+          <div class="dash-metric-card">
+            <p class="text-sm text-[rgb(90,100,115)] mb-1">Leads Booked</p>
+            <div class="flex items-end gap-2">
+              <p class="text-2xl font-bold text-[rgb(45,51,61)]">12</p>
+              <span class="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded-full mb-0.5">+18%</span>
+            </div>
+          </div>
+          <!-- Closed Deals -->
+          <div class="dash-metric-card">
+            <p class="text-sm text-[rgb(90,100,115)] mb-1">Closed Deals</p>
+            <p class="text-2xl font-bold text-[rgb(45,51,61)]">3</p>
+          </div>
+          <!-- Pending Commissions -->
+          <div class="dash-metric-card">
+            <p class="text-sm text-[rgb(90,100,115)] mb-1">Pending Commissions</p>
+            <p class="text-2xl font-bold text-[rgb(45,51,61)]">$6,415</p>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════
+             LIFETIME EARNINGS CARD
+             ═══════════════════════════════ -->
+        <div class="dash-metric-card mb-8">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm text-[rgb(90,100,115)] mb-1">Lifetime Earnings</p>
+              <p class="text-4xl md:text-5xl font-extrabold gradient-text">$18,290</p>
+              <p class="text-xs text-[rgb(90,100,115)] mt-1">Since Jan 2026</p>
+            </div>
+            <div class="guarantee-badge px-3 py-1.5 rounded-full text-xs font-semibold text-[var(--accent)]">
+              90 day cookie attribution
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════
+             CHART + FUNNEL (Two Columns)
+             ═══════════════════════════════ -->
+        <div class="grid md:grid-cols-5 gap-6 mb-8">
+          <!-- Earnings Over Time Chart -->
+          <div class="md:col-span-3 dash-metric-card">
+            <p class="font-semibold text-[rgb(45,51,61)] mb-4">Earnings Over Time</p>
+            <canvas id="earningsChart" height="200"></canvas>
+          </div>
+
+          <!-- Conversion Funnel -->
+          <div class="md:col-span-2 dash-metric-card">
+            <p class="font-semibold text-[rgb(45,51,61)] mb-4">Conversion Funnel</p>
+            <div class="space-y-3">
+              <!-- Clicks -->
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-[rgb(55,65,80)]">Clicks</span><span class="font-semibold">247</span></div>
+                <div class="h-3 bg-[#EDF3F9] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:100%;background:linear-gradient(90deg,#5DADFD,#1852D3);"></div></div>
+              </div>
+              <!-- Leads -->
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-[rgb(55,65,80)]">Leads</span><span class="font-semibold">12</span></div>
+                <div class="h-3 bg-[#EDF3F9] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:4.9%;background:linear-gradient(90deg,#5DADFD,#216BEF);min-width:8px;"></div></div>
+              </div>
+              <!-- Calls Booked -->
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-[rgb(55,65,80)]">Calls Booked</span><span class="font-semibold">8</span></div>
+                <div class="h-3 bg-[#EDF3F9] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:3.2%;background:var(--accent-lt);min-width:8px;"></div></div>
+              </div>
+              <!-- Closed -->
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-[rgb(55,65,80)]">Closed</span><span class="font-semibold">3</span></div>
+                <div class="h-3 bg-[#EDF3F9] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:1.2%;background:var(--accent);min-width:8px;"></div></div>
+              </div>
+              <!-- Paid -->
+              <div>
+                <div class="flex justify-between text-sm mb-1"><span class="text-[rgb(55,65,80)]">Paid</span><span class="font-semibold">2</span></div>
+                <div class="h-3 bg-[#EDF3F9] rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:0.8%;background:var(--accent-hover);min-width:6px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════
+             RECENT ACTIVITY
+             ═══════════════════════════════ -->
+        <div class="dash-metric-card">
+          <p class="font-semibold text-[rgb(45,51,61)] mb-4">Recent Activity</p>
+          <div class="divide-y divide-[rgb(225,232,240)]">
+            <!-- Row 1 -->
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                <div>
+                  <p class="text-sm text-[rgb(45,51,61)]">Lead booked: Sarah K., DataVault Agency</p>
+                  <p class="text-xs text-[rgb(90,100,115)]">Apr 8, 2026</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-blue-50 text-blue-600">Call Scheduled</span>
+            </div>
+            <!-- Row 2 -->
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                <div>
+                  <p class="text-sm text-[rgb(45,51,61)]">Deal closed: Mike T., Brighter Digital</p>
+                  <p class="text-xs text-[rgb(90,100,115)]">Apr 5, 2026</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-amber-50 text-amber-600">$2,000 Pending</span>
+            </div>
+            <!-- Row 3 -->
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-gray-300"></div>
+                <div>
+                  <p class="text-sm text-[rgb(45,51,61)]">Click from newsletter link</p>
+                  <p class="text-xs text-[rgb(90,100,115)]">Apr 2, 2026</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-gray-50 text-gray-500">Tracking</span>
+            </div>
+            <!-- Row 4 -->
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                <div>
+                  <p class="text-sm text-[rgb(45,51,61)]">Commission paid: $2,185 (upfront + Q1 recurring)</p>
+                  <p class="text-xs text-[rgb(90,100,115)]">Mar 28, 2026</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-green-50 text-green-600">Paid</span>
+            </div>
+            <!-- Row 5 -->
+            <div class="flex items-center justify-between py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                <div>
+                  <p class="text-sm text-[rgb(45,51,61)]">Lead booked: Tom R., ScaleOps</p>
+                  <p class="text-xs text-[rgb(90,100,115)]">Mar 15, 2026</p>
+                </div>
+              </div>
+              <span class="text-xs font-medium px-2 py-1 rounded-full bg-purple-50 text-purple-600">In Pipeline</span>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════════════════════════
+       CHART.JS INITIALIZATION
+       ═══════════════════════════════════ -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var ctx = document.getElementById('earningsChart');
+    if (!ctx) return;
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [{
+          label: 'Upfront',
+          data: [2000, 4000, 6000, 8000, 10000, 12000, 14000, 14000, 16000, 18000, 18000, 20000],
+          borderColor: '#216BEF',
+          backgroundColor: 'rgba(33,107,239,0.08)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3,
+          pointBackgroundColor: '#216BEF'
+        }, {
+          label: 'Recurring',
+          data: [0, 0, 0, 185, 555, 925, 1480, 2220, 3145, 4070, 5180, 6475],
+          borderColor: '#5DADFD',
+          backgroundColor: 'rgba(93,173,253,0.08)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 3,
+          pointBackgroundColor: '#5DADFD'
+        }]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20 } }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: 'rgba(214,222,233,0.5)' },
+            ticks: { callback: function(v) { return '$' + v.toLocaleString() } }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  });
+  </script>
+
+</body>
+</html>
