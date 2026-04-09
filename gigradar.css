@@ -134,33 +134,11 @@ button, a { transition: all 150ms ease; }
 }
 .logo-pill:hover img { opacity: 0.80; }
 
+/* Reveal classes: GSAP handles animation, CSS provides graceful fallback */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal-left {
-    opacity: 0;
-    transform: translateX(-32px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal-right {
-    opacity: 0;
-    transform: translateX(32px);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal-scale {
-    opacity: 0;
-    transform: scale(0.96);
-    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .reveal.is-visible,
-  .reveal-left.is-visible,
-  .reveal-right.is-visible,
-  .reveal-scale.is-visible {
-    opacity: 1;
-    transform: none;
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    /* GSAP handles from-animation via ScrollTrigger */
+    /* These classes are markers for GSAP, not CSS animations */
   }
   .reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
   .reveal-stagger > *:nth-child(2) { transition-delay: 80ms; }
@@ -400,4 +378,187 @@ input[type=range].calc-slider::-moz-range-thumb {
   stroke-dasharray: 50;
   stroke-dashoffset: 50;
   animation: checkmarkDraw 0.5s ease forwards 0.3s;
+}
+
+/* ══════════════════════════════════════════
+   PREMIUM VISUAL ENHANCEMENTS
+   ══════════════════════════════════════════ */
+
+/* Enhanced card shadows */
+.card-premium {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 8px 32px rgba(33,107,239,0.06);
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 250ms ease, border-color 200ms ease;
+}
+.card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04), 0 20px 48px rgba(33,107,239,0.12);
+  border-color: rgba(33,107,239,0.25);
+}
+
+/* Glass morphism for stat cards */
+.stat-glass {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 8px 40px rgba(33,107,239,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+/* Gradient border glow for featured cards */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(93,173,253,0.3), rgba(24,82,211,0.3));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* Animated gradient shimmer on big numbers */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-text {
+  background: linear-gradient(90deg, #216BEF 0%, #5DADFD 25%, #216BEF 50%, #5DADFD 75%, #216BEF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Floating dot pattern for visual texture */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(33,107,239,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Enhanced navy section depth */
+.navy-section-depth {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), inset 0 -1px 0 rgba(0,0,0,0.2);
+}
+
+/* Smooth number transition for calculator */
+.num-transition {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Enhanced slider track glow */
+input[type=range].calc-slider:focus {
+  outline: none;
+}
+input[type=range].calc-slider:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(33,107,239,0.15), 0 4px 20px rgba(33,107,239,0.5);
+}
+
+/* Pill button enhanced states */
+.calc-pill {
+  position: relative;
+  overflow: hidden;
+}
+.calc-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(33,107,239,0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.calc-pill:hover::after, .calc-pill.active::after {
+  opacity: 1;
+}
+
+/* Form input focus glow */
+.form-input:focus, .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(33,107,239,0.1), 0 4px 12px rgba(33,107,239,0.08);
+}
+
+/* Trust bar separator glow */
+.trust-divider {
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(180deg, transparent, rgb(214,222,233), transparent);
+}
+
+/* Enhanced hero card stack */
+.hero-card-anim {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(33,107,239,0.06);
+}
+
+/* Timeline step enhanced connector */
+.timeline-connector {
+  background: linear-gradient(90deg, rgba(33,107,239,0.3) 0%, rgba(93,173,253,0.15) 100%);
+  height: 2px;
+}
+
+/* Section transition gradient strips */
+.section-fade-top {
+  position: relative;
+}
+.section-fade-top::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(214,222,233,0.6) 50%, transparent 90%);
+}
+
+/* Offer card big number glow */
+.offer-number {
+  text-shadow: 0 0 40px rgba(33,107,239,0.15);
+}
+
+/* Pull quote enhanced bar */
+.quote-bar {
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #5DADFD 0%, #1852D3 50%, rgba(24,82,211,0.3) 100%);
+  box-shadow: 2px 0 12px rgba(93,173,253,0.2);
+}
+
+/* Scarcity strip subtle pulse */
+@keyframes scarce-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.scarcity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #216BEF;
+  animation: scarce-pulse 2s ease-in-out infinite;
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Card icon enhanced bg */
+.icon-wrap {
+  background: linear-gradient(135deg, rgba(33,107,239,0.08), rgba(93,173,253,0.04));
+  border: 1px solid rgba(33,107,239,0.08);
+}
+
+/* CTA button glow ring on hover */
+.btn-cta:hover {
+  box-shadow: 0 8px 28px rgba(33,107,239,0.35), 0 0 0 2px rgba(93,173,253,0.15);
+}
+
+/* Enhanced browser frame for dashboard */
+.browser-frame {
+  transform: perspective(1200px) rotateX(2deg);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.browser-frame:hover {
+  transform: perspective(1200px) rotateX(0deg);
 }
