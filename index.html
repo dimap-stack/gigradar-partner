@@ -1271,4 +1271,223 @@
 </section>
 
 
-<!-- Sections 14-15 will be appended -->
+<!-- ===== SECTION 14 : APPLICATION FORM ===== -->
+<hr class="section-rule">
+<section id="apply" class="bg-white py-24 md:py-32">
+  <div class="max-w-3xl mx-auto px-5 md:px-8 lg:px-10">
+
+    <!-- Header -->
+    <p class="eyebrow">Apply</p>
+    <h2 class="text-3xl md:text-4xl font-extrabold text-[rgb(45,51,61)] tracking-tight leading-[1.12] mb-6">Apply for <span class="gradient-text">the program.</span></h2>
+
+    <div class="flex items-start gap-3 mb-10">
+      <img src="https://ca.slack-edge.com/T02K5K1EAMP-U0AM9P0EWQ2-75386627205b-512" alt="Yulia" class="w-10 h-10 rounded-full object-cover flex-shrink-0">
+      <p class="text-sm text-[rgb(55,65,80)] leading-relaxed">Yulia reviews every application within 48 hours. Approved partners get a calendar link to book a 30 minute match call. If we are not a fit, we will tell you straight. No mailing list. No drip sequence.</p>
+    </div>
+
+    <!-- Form wrapper -->
+    <div>
+
+      <!-- ── Form ── -->
+      <form x-show="!formSent" @submit.prevent="submitForm()">
+
+        <!-- Step 1 -->
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 1: Who you are</p>
+        <div class="grid md:grid-cols-2 gap-4">
+          <input class="form-input" x-model="fullName" placeholder="Full name" required>
+          <input type="email" class="form-input" x-model="email" placeholder="Email" required>
+          <input class="form-input" x-model="company" placeholder="Company / handle / channel name">
+          <input class="form-input" x-model="country" placeholder="Country">
+        </div>
+
+        <!-- Step 2 -->
+        <div class="mt-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 2: Which track interests you?</p>
+          <div class="grid grid-cols-3 gap-3">
+            <button type="button" class="calc-pill" :class="trackInterest === 'saas' && 'active'" @click="trackInterest = 'saas'">SaaS Track</button>
+            <button type="button" class="calc-pill" :class="trackInterest === 'dfy' && 'active'" @click="trackInterest = 'dfy'">DFY Track</button>
+            <button type="button" class="calc-pill" :class="trackInterest === 'both' && 'active'" @click="trackInterest = 'both'">Both (recommended)</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="mt-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 3: Partner type</p>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" class="calc-pill text-left" :class="partnerType === 'creator' && 'active'" @click="partnerType = 'creator'">
+              Creator / Influencer
+              <span class="block text-xs font-normal text-[rgb(90,100,115)] mt-1">YouTube, LinkedIn, X, IG, Newsletter, Podcast</span>
+            </button>
+            <button type="button" class="calc-pill text-left" :class="partnerType === 'community' && 'active'" @click="partnerType = 'community'">
+              Community Owner
+              <span class="block text-xs font-normal text-[rgb(90,100,115)] mt-1">Slack, Discord, Skool, cohort programs</span>
+            </button>
+            <button type="button" class="calc-pill text-left" :class="partnerType === 'agency' && 'active'" @click="partnerType = 'agency'">
+              B2B Lead Gen Agency
+              <span class="block text-xs font-normal text-[rgb(90,100,115)] mt-1">Clients who overlap with our ICP</span>
+            </button>
+            <button type="button" class="calc-pill text-left" :class="partnerType === 'other' && 'active'" @click="partnerType = 'other'">
+              Other
+              <span class="block text-xs font-normal text-[rgb(90,100,115)] mt-1">Tell us about your audience</span>
+            </button>
+          </div>
+
+          <!-- Branching: Creator -->
+          <div x-show="partnerType === 'creator'" x-transition class="mt-6 space-y-4 p-5 bg-[#F4F8FF] rounded-xl border border-[rgb(214,222,233)]">
+            <select class="form-select" x-model="primaryChannel">
+              <option value="">Primary channel</option>
+              <option>YouTube</option><option>LinkedIn</option><option>X (Twitter)</option><option>Instagram</option><option>Newsletter</option><option>Podcast</option>
+            </select>
+            <select class="form-select" x-model="audienceSize">
+              <option value="">Audience size</option>
+              <option>Under 1K</option><option>1K to 5K</option><option>5K to 25K</option><option>25K to 100K</option><option>100K+</option>
+            </select>
+            <div>
+              <p class="text-sm text-[rgb(55,65,80)] mb-2">Audience niche (select all that apply)</p>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="niche in ['Agency', 'Freelance', 'B2B Sales', 'Marketing', 'SaaS', 'Other']">
+                  <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[rgb(214,222,233)] cursor-pointer text-sm"
+                         :class="audienceNiche.includes(niche) ? 'bg-[var(--accent-dim)] border-[var(--accent-lt)] text-[var(--accent)]' : 'text-[rgb(55,65,80)]'">
+                    <input type="checkbox" class="hidden" :value="niche" x-model="audienceNiche">
+                    <span x-text="niche"></span>
+                  </label>
+                </template>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="calc-pill text-sm py-2" :class="hasPaidPromo === 'yes' && 'active'" @click="hasPaidPromo = 'yes'">Promoted paid products: Yes</button>
+              <button type="button" class="calc-pill text-sm py-2" :class="hasPaidPromo === 'no' && 'active'" @click="hasPaidPromo = 'no'">No</button>
+            </div>
+            <input x-show="hasPaidPromo === 'yes'" x-transition class="form-input" x-model="promoProduct" placeholder="Name one product you promoted">
+            <input class="form-input" x-model="channelLink" placeholder="Link to your largest channel">
+          </div>
+
+          <!-- Branching: Community -->
+          <div x-show="partnerType === 'community'" x-transition class="mt-6 space-y-4 p-5 bg-[#F4F8FF] rounded-xl border border-[rgb(214,222,233)]">
+            <select class="form-select" x-model="platform">
+              <option value="">Platform</option>
+              <option>Slack</option><option>Discord</option><option>Skool</option><option>Cohort / Course</option><option>Other</option>
+            </select>
+            <input class="form-input" x-model="memberCount" placeholder="Active member count">
+            <input class="form-input" x-model="communityTopic" placeholder="Topic of community">
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="calc-pill text-sm py-2" :class="hasCommunityPromos === 'yes' && 'active'" @click="hasCommunityPromos = 'yes'">Run paid promos: Yes</button>
+              <button type="button" class="calc-pill text-sm py-2" :class="hasCommunityPromos === 'no' && 'active'" @click="hasCommunityPromos = 'no'">No</button>
+            </div>
+            <input x-show="hasCommunityPromos === 'yes'" x-transition class="form-input" x-model="communityOutcome" placeholder="What was the outcome?">
+          </div>
+
+          <!-- Branching: Agency -->
+          <div x-show="partnerType === 'agency'" x-transition class="mt-6 space-y-4 p-5 bg-[#F4F8FF] rounded-xl border border-[rgb(214,222,233)]">
+            <input class="form-input" x-model="agencyService" placeholder="What does your agency sell?">
+            <input class="form-input" x-model="clientCount" placeholder="Approximate active client count">
+            <select class="form-select" x-model="revenueRange">
+              <option value="">Annual revenue range of your typical client</option>
+              <option>Under $100K</option><option>$100K to $250K</option><option>$250K to $500K</option><option>$500K to $1M</option><option>$1M+</option>
+            </select>
+            <div>
+              <p class="text-sm text-[rgb(55,65,80)] mb-2">Do any of your clients currently sell on Upwork?</p>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" class="calc-pill text-sm py-2" :class="clientsOnUpwork === 'yes' && 'active'" @click="clientsOnUpwork = 'yes'">Yes</button>
+                <button type="button" class="calc-pill text-sm py-2" :class="clientsOnUpwork === 'no' && 'active'" @click="clientsOnUpwork = 'no'">No</button>
+                <button type="button" class="calc-pill text-sm py-2" :class="clientsOnUpwork === 'not sure' && 'active'" @click="clientsOnUpwork = 'not sure'">Not sure</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" class="calc-pill text-sm py-2" :class="sellsAddons === 'yes' && 'active'" @click="sellsAddons = 'yes'">Sell add ons to clients: Yes</button>
+              <button type="button" class="calc-pill text-sm py-2" :class="sellsAddons === 'no' && 'active'" @click="sellsAddons = 'no'">No</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="mt-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 4: How would you promote us? (select all that apply)</p>
+          <div class="flex flex-wrap gap-2">
+            <template x-for="method in ['Newsletter', 'Social post / video', 'YouTube content', 'Webinar with my community', 'Direct intro to clients', 'Embedded in onboarding or course', 'Other']">
+              <label class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[rgb(214,222,233)] cursor-pointer text-sm"
+                     :class="promotionMethods.includes(method) ? 'bg-[var(--accent-dim)] border-[var(--accent-lt)] text-[var(--accent)]' : 'text-[rgb(55,65,80)]'">
+                <input type="checkbox" class="hidden" :value="method" x-model="promotionMethods">
+                <span x-text="method"></span>
+              </label>
+            </template>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="mt-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 5: Qualified referrals per month</p>
+          <div class="grid grid-cols-4 gap-3">
+            <button type="button" class="calc-pill" :class="volumeEstimate === '1-2' && 'active'" @click="volumeEstimate = '1-2'">1 to 2</button>
+            <button type="button" class="calc-pill" :class="volumeEstimate === '3-5' && 'active'" @click="volumeEstimate = '3-5'">3 to 5</button>
+            <button type="button" class="calc-pill" :class="volumeEstimate === '6-10' && 'active'" @click="volumeEstimate = '6-10'">6 to 10</button>
+            <button type="button" class="calc-pill" :class="volumeEstimate === '10+' && 'active'" @click="volumeEstimate = '10+'">10+</button>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="mt-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[var(--accent)] mb-4">Step 6: One last question (optional)</p>
+          <textarea class="form-input" rows="3" x-model="nobrainerAnswer" placeholder="What would make this partnership a no brainer for you?"></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" :disabled="formSubmitting || !fullName || !email || !trackInterest || !partnerType" class="btn-cta cta-pulse w-full py-4 text-base mt-10 disabled:opacity-50 disabled:cursor-not-allowed">
+          <span x-show="!formSubmitting">Apply to Partner Program</span>
+          <span x-show="formSubmitting" x-cloak class="flex items-center justify-center gap-2">
+            <svg class="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+            Submitting...
+          </span>
+        </button>
+        <p class="text-center text-xs text-[rgb(90,100,115)] mt-3">No mailing list. 48 hour reply or it is on us.</p>
+
+      </form>
+
+      <!-- ── Success state ── -->
+      <div x-show="formSent" x-cloak x-transition class="text-center py-16">
+        <svg class="w-16 h-16 mx-auto mb-6" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="25" fill="none" stroke="#216BEF" stroke-width="2"/>
+          <path class="success-check" fill="none" stroke="#216BEF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14 27l8 8 16-16"/>
+        </svg>
+        <h3 class="text-2xl font-bold text-[rgb(45,51,61)] mb-2">Application received.</h3>
+        <p class="text-[rgb(55,65,80)] text-[17px] leading-relaxed">Yulia will review within 48 hours and send you a calendar link to book your match call.</p>
+      </div>
+
+    </div><!-- /form wrapper -->
+
+  </div>
+</section>
+
+
+<!-- ===== SECTION 15 : FOOTER CTA ===== -->
+<section style="background: linear-gradient(180deg, #1C3E8C 0%, #142e6b 100%); position: relative; overflow: hidden;">
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 70% 50% at 50% 20%, rgba(93,173,253,0.12) 0%, transparent 60%);"></div>
+  <div class="relative max-w-3xl mx-auto px-5 md:px-8 lg:px-10 py-20 md:py-28 text-center">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tight leading-[1.12]">
+      Send 3 intros. Statistically you have already earned <span style="color:#5DADFD;">$2,000</span>.
+    </h2>
+    <div class="flex items-center justify-center gap-4 mb-8">
+      <img src="https://ca.slack-edge.com/T02K5K1EAMP-U0AM9P0EWQ2-75386627205b-512" alt="Yulia" class="w-12 h-12 rounded-full object-cover border-2 border-white/20">
+      <p class="text-[#BEDEFF] text-sm text-left">Yulia, your partner manager,<br>reviews every application personally.</p>
+    </div>
+    <button @click="scrollTo('apply')" class="btn-cta cta-pulse px-10 py-4 text-base">Apply to Partner Program</button>
+    <p class="text-[#BEDEFF]/60 text-sm mt-8">Built by GigRadar. 800+ agencies. $45M+ in tracked Upwork revenue. Backed by Belkins, Folderly, GrowthBand, and the GigRadar partner network.</p>
+  </div>
+</section>
+
+
+<!-- Scroll reveal observer -->
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(function(el){ obs.observe(el); });
+})();
+</script>
+
+</body>
+</html>
