@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GigRadar Partner Program. Send 3 warm intros. Earn $10,000+. We close. We deliver. You get paid for 12 months.">
+  <title>GigRadar Partner Program — Earn $10,000+ Per Year From Warm Intros</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.1/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/gigradar.css">
+</head>
+
+<body class="bg-white" x-data="{
+  menuOpen: false,
+
+  // Calculator state
+  track: 'dfy',
+  introsPerMonth: 3,
+  growthPct: 30,
+  dfySplit: 30,
+
+  // Calculator constants
+  CLOSE_RATE: 0.40,
+  SAAS_AVG_Y1: 800,
+  SAAS_AVG_Y2: 300,
+  DFY_STD_UP: 2000,
+  DFY_STD_MO: 185,
+  DFY_STD_MONTHS: 9,
+  DFY_GRO_UP: 2000,
+  DFY_GRO_MO: 283,
+  DFY_GRO_MONTHS: 9,
+  Q_BONUS: 400,
+
+  // Calculator computed
+  introsPerYear() { return this.introsPerMonth * 12 },
+  expectedCloses() { return this.introsPerYear() * this.CLOSE_RATE },
+  saasReferrals() {
+    if (this.track === 'saas') return this.expectedCloses();
+    if (this.track === 'both') return this.expectedCloses() * ((100 - this.dfySplit) / 100);
+    return 0;
+  },
+  dfyReferrals() {
+    if (this.track === 'dfy') return this.expectedCloses();
+    if (this.track === 'both') return this.expectedCloses() * (this.dfySplit / 100);
+    return 0;
+  },
+  saasY1() { return this.saasReferrals() * this.SAAS_AVG_Y1 },
+  saasY2() { return this.saasReferrals() * this.SAAS_AVG_Y2 },
+  dfyStdRefs() { return this.dfyReferrals() * ((100 - this.growthPct) / 100) },
+  dfyGroRefs() { return this.dfyReferrals() * (this.growthPct / 100) },
+  dfyY1() {
+    return this.dfyStdRefs() * (this.DFY_STD_UP + this.DFY_STD_MO * this.DFY_STD_MONTHS)
+         + this.dfyGroRefs() * (this.DFY_GRO_UP + this.DFY_GRO_MO * this.DFY_GRO_MONTHS);
+  },
+  totalBonus() {
+    var refsPerQ = this.expectedCloses() / 4;
+    return Math.floor(refsPerQ / 3) * 4 * this.Q_BONUS;
+  },
+  totalY1() { return this.saasY1() + this.dfyY1() + this.totalBonus() },
+  totalY2() {
+    return this.saasY2()
+      + this.dfyReferrals() * this.DFY_STD_MO * 12 * ((100 - this.growthPct) / 100)
+      + this.dfyReferrals() * this.DFY_GRO_MO * 12 * (this.growthPct / 100);
+  },
+  calloutText() {
+    var t = this.totalY1();
+    if (t < 5000) return 'That is already more than most affiliate programs pay in a year.';
+    if (t < 15000) return 'Three referrals like this and you have covered a year of overhead.';
+    if (t < 30000) return 'This is full part time income with zero delivery work.';
+    return 'At this volume, you would be one of our top 3 partners.';
+  },
+  fmt(n) { return '$' + Math.round(n).toLocaleString('en-US') },
+
+  // Form state
+  fullName: '', email: '', company: '', country: '',
+  trackInterest: '', partnerType: '',
+  primaryChannel: '', audienceSize: '', audienceNiche: [], hasPaidPromo: '', promoProduct: '', channelLink: '',
+  platform: '', memberCount: '', communityTopic: '', hasCommunityPromos: '', communityOutcome: '',
+  agencyService: '', clientCount: '', revenueRange: '', clientsOnUpwork: '', sellsAddons: '',
+  promotionMethods: [],
+  volumeEstimate: '',
+  nobrainerAnswer: '',
+  formSubmitting: false,
+  formSent: false,
+
+  submitForm() {
+    if (!this.fullName || !this.email || !this.trackInterest || !this.partnerType) return;
+    this.formSubmitting = true;
+    setTimeout(() => { this.formSent = true; this.formSubmitting = false; }, 1500);
+  },
+  scrollTo(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}) }
+}">
+
+<!-- ═══════════════════════════════════════════════
+     NAV
+     ═══════════════════════════════════════════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-[rgb(214,222,233)]">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 lg:px-10 flex items-center justify-between h-16">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2">
+      <img src="https://github.com/dimap-stack/assets/blob/main/GigRadar%20Logo%20NEW.webp?raw=true"
+           alt="GigRadar"
+           class="h-7 md:h-8 w-auto"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <svg style="display:none;" class="h-7 w-7" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#216BEF"/>
+        <text x="16" y="22" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">G</text>
+      </svg>
+      <span class="font-bold text-sm text-[rgb(45,51,61)]">GigRadar</span>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden lg:flex items-center gap-8">
+      <button @click="scrollTo('how-it-works')" class="text-sm font-medium text-[rgb(55,65,80)] hover:text-[var(--accent)] transition-colors">How It Works</button>
+      <button @click="scrollTo('calculator')" class="text-sm font-medium text-[rgb(55,65,80)] hover:text-[var(--accent)] transition-colors">Calculator</button>
+      <button @click="scrollTo('partners')" class="text-sm font-medium text-[rgb(55,65,80)] hover:text-[var(--accent)] transition-colors">Partners</button>
+      <button @click="scrollTo('apply')" class="btn-cta px-5 py-2.5 text-sm" style="border: 1.5px solid rgba(93,173,253,0.3);">Apply to Partner Program</button>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button @click="menuOpen = !menuOpen" class="lg:hidden p-2 text-[rgb(55,65,80)]" aria-label="Toggle menu">
+      <svg x-show="!menuOpen" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+      <svg x-show="menuOpen" x-cloak xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown -->
+  <div x-show="menuOpen" x-cloak x-collapse class="lg:hidden bg-white border-t border-[rgb(214,222,233)]">
+    <div class="max-w-5xl mx-auto px-5 py-4 flex flex-col gap-3">
+      <button @click="scrollTo('how-it-works'); menuOpen = false" class="text-sm font-medium text-[rgb(55,65,80)] text-left py-2">How It Works</button>
+      <button @click="scrollTo('calculator'); menuOpen = false" class="text-sm font-medium text-[rgb(55,65,80)] text-left py-2">Calculator</button>
+      <button @click="scrollTo('partners'); menuOpen = false" class="text-sm font-medium text-[rgb(55,65,80)] text-left py-2">Partners</button>
+      <button @click="scrollTo('apply'); menuOpen = false" class="btn-cta px-5 py-3 text-sm text-center mt-1">Apply to Partner Program</button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 — HERO
+     ═══════════════════════════════════════════════ -->
+<section class="relative pt-16 pb-14 md:pt-24 md:pb-20">
+  <!-- Glow overlay -->
+  <div class="hero-glow absolute inset-0 pointer-events-none"></div>
+
+  <div class="relative max-w-5xl mx-auto px-5 md:px-8 lg:px-10 mt-16">
+    <div class="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
+
+      <!-- Left column -->
+      <div>
+        <span class="eyebrow mb-5 inline-block">GigRadar Partnership Program</span>
+
+        <h1 class="text-[2.75rem] md:text-[3.5rem] lg:text-[4rem] font-extrabold tracking-tight leading-[1.08] text-[rgb(45,51,61)] mb-5">
+          Send 3 warm intros. Earn <span class="gradient-text">$10,000+.</span><br>
+          We close. We deliver. You get paid for 12 months.
+        </h1>
+
+        <p class="text-[17px] leading-relaxed text-[rgb(55,65,80)] mb-6">
+          We close 4 out of 10 partner intros that book a call. Send 3 qualified clients, statistically you have already earned your first $2,000 commission. Send 5, your year one payout clears $15K. Worst case: if we do not hit your client's SQL guarantee, we work free until we do.
+        </p>
+
+        <!-- Stat cards -->
+        <div class="flex gap-4 mt-8">
+          <div>
+            <p class="text-2xl font-extrabold gradient-text">$2,000</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Cash upfront per closed referral</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold gradient-text">40%</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Of partner intros become clients</p>
+          </div>
+          <div>
+            <p class="text-2xl font-extrabold gradient-text">$5,150</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Year one earnings per Tier 2 referral</p>
+          </div>
+        </div>
+
+        <!-- CTA row -->
+        <div class="flex flex-wrap items-center gap-4 mt-8">
+          <button @click="scrollTo('apply')" class="btn-cta cta-pulse px-8 py-4 text-base">Apply to Partner Program</button>
+          <button @click="scrollTo('calculator')" class="text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)]">Run my numbers &#8595;</button>
+        </div>
+
+        <!-- Scarcity strip -->
+        <p class="mt-6 text-xs text-[rgb(90,100,115)]">Limited program. 8 partner slots open in 2026. Application required.</p>
+      </div>
+
+      <!-- Right column — stacked cards -->
+      <div class="relative">
+        <div class="space-y-3">
+          <div class="hero-card-anim bg-white border border-[rgb(214,222,233)] rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-[rgb(90,100,115)] mb-1">Referral #1 closes</p>
+            <p class="text-2xl font-extrabold gradient-text">+$2,000</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Cash upfront</p>
+          </div>
+          <div class="hero-card-anim bg-white border border-[rgb(214,222,233)] rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-[rgb(90,100,115)] mb-1">Referral #2 closes</p>
+            <p class="text-2xl font-extrabold gradient-text">+$2,000</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Cash upfront</p>
+          </div>
+          <div class="hero-card-anim bg-white border border-[rgb(214,222,233)] rounded-xl p-4 shadow-sm">
+            <p class="text-xs text-[rgb(90,100,115)] mb-1">Referral #3 closes</p>
+            <p class="text-2xl font-extrabold gradient-text">+$2,000</p>
+            <p class="text-xs text-[rgb(90,100,115)]">Cash upfront</p>
+          </div>
+        </div>
+        <div class="hero-total-anim mt-4 bg-white border-2 border-[var(--accent-lt)] rounded-xl p-4" style="box-shadow: 0 8px 32px rgba(33,107,239,0.12);">
+          <p class="text-xs text-[var(--accent)] font-semibold mb-1">Year one total (3 referrals)</p>
+          <p class="text-3xl font-extrabold gradient-text">$10,000+</p>
+          <p class="text-xs text-[rgb(90,100,115)]">$6,000 cash + recurring tail</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust bar -->
+    <div class="flex flex-wrap items-center justify-center gap-3 md:gap-5 mt-14 text-sm text-[rgb(55,65,80)]">
+      <div class="flex items-center gap-1.5">
+        <span class="star text-base">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span>4.9 on Trustpilot</span>
+      </div>
+      <span class="text-[rgb(214,222,233)]">|</span>
+      <span>800+ agencies</span>
+      <span class="text-[rgb(214,222,233)]">|</span>
+      <span>$45M+ tracked Upwork revenue</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2 — THE OFFER
+     ═══════════════════════════════════════════════ -->
+<section id="how-it-works" class="bg-[#EDF3F9] section-rule py-24 md:py-32">
+  <div class="max-w-4xl mx-auto px-5 md:px-8 lg:px-10 text-center">
+    <span class="eyebrow mb-5 inline-block">The Offer</span>
+    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight text-[rgb(45,51,61)] mb-12">
+      What you get for <span class="gradient-text">one introduction.</span>
+    </h2>
+
+    <!-- 3 stat cards -->
+    <div class="grid md:grid-cols-3 gap-6 reveal-stagger text-left">
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-6 md:p-8 card-lift reveal">
+        <p class="text-4xl md:text-5xl font-extrabold gradient-text mb-3">$2,000</p>
+        <p class="font-bold text-[rgb(45,51,61)] text-lg mb-2">Cash upfront</p>
+        <p class="text-[rgb(55,65,80)] text-[15px] leading-relaxed">Paid the moment your client signs. No clawback. No 90 day hold. Wire hits between the 10th and 15th of the next month.</p>
+      </div>
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-6 md:p-8 card-lift reveal">
+        <p class="text-4xl md:text-5xl font-extrabold gradient-text mb-3">10%</p>
+        <p class="font-bold text-[rgb(45,51,61)] text-lg mb-2">Recurring for 12 months</p>
+        <p class="text-[rgb(55,65,80)] text-[15px] leading-relaxed">Every payment your referred client makes, you get 10%. Starts month 4 and runs through their first year. They renew, we renegotiate.</p>
+      </div>
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-6 md:p-8 card-lift reveal">
+        <p class="text-4xl md:text-5xl font-extrabold gradient-text mb-3">$400</p>
+        <p class="font-bold text-[rgb(45,51,61)] text-lg mb-2">Quarterly bonus</p>
+        <p class="text-[rgb(55,65,80)] text-[15px] leading-relaxed">Every 3rd referral in the same quarter triggers a $400 stack on. Six referrals in a quarter = $800 extra on top of your base commissions.</p>
+      </div>
+    </div>
+
+    <!-- Bottom callout -->
+    <div class="mt-10 rounded-xl overflow-hidden reveal text-left" style="background: rgba(33,107,239,0.06); border: 1px solid rgba(93,173,253,0.15);">
+      <div class="flex">
+        <div class="w-1 flex-shrink-0" style="background: linear-gradient(180deg, #5DADFD, #1852D3);"></div>
+        <div class="p-6 md:p-8">
+          <p class="text-[rgb(45,51,61)] text-[17px] leading-relaxed font-medium">
+            3 referrals = $10,000+ year one. 5 referrals = $18,000 to $25,000+ year one. Plus we promote your services back to 5,000+ agencies in our database.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3 — THE 40% MATH (Dark Navy)
+     ═══════════════════════════════════════════════ -->
+<section style="background: linear-gradient(180deg, #1C3E8C 0%, #142e6b 100%); position: relative; overflow: hidden;">
+  <!-- Inner glow -->
+  <div class="absolute inset-0" style="background: radial-gradient(ellipse 70% 50% at 50% 20%, rgba(93,173,253,0.12) 0%, transparent 60%);"></div>
+
+  <div class="relative max-w-4xl mx-auto px-5 md:px-8 lg:px-10 py-24 md:py-32">
+    <!-- Eyebrow dark variant -->
+    <div class="text-center mb-10">
+      <span class="eyebrow mb-5 inline-block" style="color: #82ACF5; background: rgba(93,173,253,0.10); border-color: rgba(93,173,253,0.20);">The Math</span>
+      <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight text-white">
+        Why partners earn faster here than anywhere else.
+      </h2>
+    </div>
+
+    <div class="space-y-4 text-[#BEDEFF] text-[17px] leading-relaxed mb-10">
+      <p>Most partner programs pay you when your lead converts. Then their close rate is 8% and you wait six months for nothing.</p>
+      <p>We guarantee 30 SQLs per quarter for every client we take on. That guarantee is the reason 4 out of 10 booked calls turn into clients. Not 8%. Not 15%. 40%.</p>
+      <p>That changes the math entirely.</p>
+    </div>
+
+    <!-- Desktop table -->
+    <div class="hidden md:block rounded-xl overflow-hidden mt-8 reveal" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);">
+      <table class="w-full text-left">
+        <thead>
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
+            <th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#82ACF5]">You send</th>
+            <th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#82ACF5]">We book</th>
+            <th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#82ACF5]">We close (40%)</th>
+            <th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#82ACF5]">Cash earned</th>
+            <th class="px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#82ACF5]">Year one tail</th>
+          </tr>
+        </thead>
+        <tbody class="text-white/90 text-[15px]">
+          <tr style="background: rgba(255,255,255,0.03);">
+            <td class="px-5 py-3">2 intros</td><td class="px-5 py-3">2 calls</td><td class="px-5 py-3">0.8 closed</td><td class="px-5 py-3 font-semibold">~$1,600</td><td class="px-5 py-3">~$1,400</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3">3 intros</td><td class="px-5 py-3">3 calls</td><td class="px-5 py-3">1.2 closed</td><td class="px-5 py-3 font-semibold">~$2,400</td><td class="px-5 py-3">~$2,200</td>
+          </tr>
+          <tr style="background: rgba(255,255,255,0.03);">
+            <td class="px-5 py-3">5 intros</td><td class="px-5 py-3">5 calls</td><td class="px-5 py-3">2.0 closed</td><td class="px-5 py-3 font-semibold">$4,000+</td><td class="px-5 py-3">$3,500+</td>
+          </tr>
+          <tr>
+            <td class="px-5 py-3">10 intros</td><td class="px-5 py-3">10 calls</td><td class="px-5 py-3">4.0 closed</td><td class="px-5 py-3 font-semibold">$8,000+</td><td class="px-5 py-3">$7,000+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="md:hidden space-y-3 mt-8">
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-xs text-[#82ACF5] font-semibold uppercase tracking-wider mb-2">2 intros</p>
+        <div class="flex justify-between text-white/90 text-sm">
+          <span>2 calls booked</span><span>0.8 closed</span>
+        </div>
+        <div class="flex justify-between mt-2">
+          <span class="text-white font-semibold">~$1,600 cash</span>
+          <span class="text-[#BEDEFF] text-sm">~$1,400 tail</span>
+        </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-xs text-[#82ACF5] font-semibold uppercase tracking-wider mb-2">3 intros</p>
+        <div class="flex justify-between text-white/90 text-sm">
+          <span>3 calls booked</span><span>1.2 closed</span>
+        </div>
+        <div class="flex justify-between mt-2">
+          <span class="text-white font-semibold">~$2,400 cash</span>
+          <span class="text-[#BEDEFF] text-sm">~$2,200 tail</span>
+        </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-xs text-[#82ACF5] font-semibold uppercase tracking-wider mb-2">5 intros</p>
+        <div class="flex justify-between text-white/90 text-sm">
+          <span>5 calls booked</span><span>2.0 closed</span>
+        </div>
+        <div class="flex justify-between mt-2">
+          <span class="text-white font-semibold">$4,000+ cash</span>
+          <span class="text-[#BEDEFF] text-sm">$3,500+ tail</span>
+        </div>
+      </div>
+      <div class="bg-white/5 border border-white/10 rounded-xl p-4">
+        <p class="text-xs text-[#82ACF5] font-semibold uppercase tracking-wider mb-2">10 intros</p>
+        <div class="flex justify-between text-white/90 text-sm">
+          <span>10 calls booked</span><span>4.0 closed</span>
+        </div>
+        <div class="flex justify-between mt-2">
+          <span class="text-white font-semibold">$8,000+ cash</span>
+          <span class="text-[#BEDEFF] text-sm">$7,000+ tail</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pull quote — Yulia -->
+    <div class="flex gap-4 mt-10 reveal">
+      <div class="w-1 flex-shrink-0 rounded-full" style="background: linear-gradient(180deg, #5DADFD, #82ACF5);"></div>
+      <div>
+        <p class="text-white font-bold text-lg md:text-xl leading-snug mb-4">"Most partner programs make you guess. Ours makes you math. Send me 3 qualified intros and the numbers are already on your side."</p>
+        <div class="flex items-center gap-3">
+          <img src="https://ca.slack-edge.com/T02K5K1EAMP-U0AM9P0EWQ2-75386627205b-512" alt="Yulia" class="w-10 h-10 rounded-full object-cover">
+          <div>
+            <p class="font-semibold text-sm text-white">Yulia</p>
+            <p class="text-xs text-[#BEDEFF]">Partner Lead, GigRadar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4 — WHAT YOUR CLIENT GETS
+     ═══════════════════════════════════════════════ -->
+<section class="section-rule py-24 md:py-32">
+  <div class="max-w-4xl mx-auto px-5 md:px-8 lg:px-10 text-center">
+    <span class="eyebrow mb-5 inline-block">The Service</span>
+    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight text-[rgb(45,51,61)] mb-4">
+      What your client <span class="gradient-text">actually gets</span> when you make the intro.
+    </h2>
+    <p class="text-[17px] leading-relaxed text-[rgb(55,65,80)] mb-12 max-w-2xl mx-auto">
+      Partners ask this on every first call. Here is the full picture, so you can answer your client before you even pick up the phone.
+    </p>
+
+    <!-- 6 tiles -->
+    <div class="grid md:grid-cols-2 gap-5 reveal-stagger text-left">
+
+      <!-- Tile 1: Free Niche Analysis Call -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="9" cy="9" r="6" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M13.5 13.5L17 17" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Free Niche Analysis Call</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Our expert pulls real Upwork demand data for your client's exact niche. Shows them how many companies are hiring for their service right now, what the average budget looks like, and what their realistic SQL count would be. They walk away with a roadmap whether they buy or not.</p>
+      </div>
+
+      <!-- Tile 2: Profile + Positioning Rebuild -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="6" r="3.5" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M3 17c0-3.314 3.134-6 7-6s7 2.686 7 6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M15 4l2 2-4 4-2-2 4-4z" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Profile + Positioning Rebuild</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Title, bio, portfolio, employment history, skills, rate. Built from data on 800+ agencies in their niche. From scratch if they are new to Upwork. Rebuilt if they are already there.</p>
+      </div>
+
+      <!-- Tile 3: Full Bidding System -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="7.5" stroke="var(--accent)" stroke-width="1.8"/>
+            <circle cx="10" cy="10" r="3" stroke="var(--accent)" stroke-width="1.8"/>
+            <circle cx="10" cy="10" r="0.8" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Full Bidding System</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Custom Boolean search, exclusion filters, 90%+ relevance scoring. Our team writes every cover letter. Their connect spend goes only to jobs they can actually win.</p>
+      </div>
+
+      <!-- Tile 4: CRM + Sales Process -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="4" width="16" height="12" rx="2" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M2 8h16" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M7 8v8" stroke="var(--accent)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">CRM + Sales Process</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Every reply lands in one inbox. AI auto responder hits within seconds. Our team qualifies leads, books calls, and tracks every conversation in the funnel. No lead goes cold.</p>
+      </div>
+
+      <!-- Tile 5: Weekly Optimization -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 15l4-5 3 3 4-6 3 4" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 17h14" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Weekly Optimization</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">View rate, reply rate, conversion to call, conversion to contract. We watch every number and adjust weekly. If something breaks, we fix it before they notice.</p>
+      </div>
+
+      <!-- Tile 6: The SQL Guarantee -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2l1.5 3.5L15 4l-1 3.5L18 9l-3.5 1L16 14l-3-2-1 4-2-3.5L7 14l1.5-3.5L5 9l3.5-1.5L7 4l3.5 1.5L10 2z" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+            <path d="M8 10l1.5 1.5L13 9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">The SQL Guarantee</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">30 qualified sales conversations per quarter. If we miss, we keep working free until we hit it. Written into the contract before they sign anything.</p>
+      </div>
+
+    </div>
+
+    <p class="text-center text-[rgb(55,65,80)] text-[15px] italic mt-8 reveal">Their job is to show up to sales calls. Ours is everything else. That is it.</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5 — HOW WE WORK WITH YOU
+     ═══════════════════════════════════════════════ -->
+<section class="bg-[#EDF3F9] section-rule py-24 md:py-32">
+  <div class="max-w-4xl mx-auto px-5 md:px-8 lg:px-10 text-center">
+    <span class="eyebrow mb-5 inline-block">The Experience</span>
+    <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-tight text-[rgb(45,51,61)] mb-4">
+      What working with us <span class="gradient-text">actually feels</span> like.
+    </h2>
+    <p class="text-[17px] leading-relaxed text-[rgb(55,65,80)] mb-12 max-w-2xl mx-auto">
+      No portals to manage. No quotas to chase. No quarterly reviews you have to prep for.
+    </p>
+
+    <!-- 4 cards -->
+    <div class="grid md:grid-cols-2 gap-5 reveal-stagger text-left">
+
+      <!-- Card 1: Direct line to Yulia -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H8l-4 3v-3H4a1 1 0 01-1-1V5z" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.5" cy="9" r="0.8" fill="var(--accent)"/>
+            <circle cx="10" cy="9" r="0.8" fill="var(--accent)"/>
+            <circle cx="12.5" cy="9" r="0.8" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Direct line to Yulia</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Your partner manager. Telegram or Slack. Real responses in real time. Not a ticketing system. Not a "we will get back to you in 2 business days."</p>
+      </div>
+
+      <!-- Card 2: Live partner dashboard -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="11" y="2" width="7" height="4" rx="1.5" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="2" y="11" width="7" height="4" rx="1.5" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="11" y="8" width="7" height="7" rx="1.5" stroke="var(--accent)" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Live partner dashboard</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Every click, lead, call booked, deal closed, and pending commission tracked in one view. 90 day cookie attribution, so you get credit even if the lead books a call 12 weeks after first touch.</p>
+      </div>
+
+      <!-- Card 3: Asset library -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v7a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M7 12h6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Asset library</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Sales 1 pagers, intro email templates, niche analysis samples, Loom walkthroughs, slide decks. Everything pre built. You forward, we close.</p>
+      </div>
+
+      <!-- Card 4: Monthly payouts on autopilot -->
+      <div class="bg-white border border-[rgb(214,222,233)] rounded-2xl p-5 md:p-6 card-lift reveal">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center mb-3" style="background: var(--accent-dim)">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="5" width="16" height="11" rx="2" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M2 9h16" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M5 13h3" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="font-bold text-[17px] text-[rgb(45,51,61)] mb-2">Monthly payouts on autopilot</p>
+        <p class="text-[15px] text-[rgb(55,65,80)] leading-relaxed">Wire between the 10th and 15th of every month for the previous month. Wise, Payoneer, or bank transfer. No invoicing. No chasing.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Sections 6-15 will be appended -->
