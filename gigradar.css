@@ -134,18 +134,38 @@ button, a { transition: all 150ms ease; }
 }
 .logo-pill:hover img { opacity: 0.80; }
 
-/* Reveal classes: GSAP handles animation, CSS provides graceful fallback */
+/* ── Scroll reveal system (CSS transitions + IntersectionObserver) ── */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal, .reveal-left, .reveal-right, .reveal-scale {
-    /* GSAP handles from-animation via ScrollTrigger */
-    /* These classes are markers for GSAP, not CSS animations */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
   }
-  .reveal-stagger > *:nth-child(1) { transition-delay: 0ms; }
-  .reveal-stagger > *:nth-child(2) { transition-delay: 80ms; }
-  .reveal-stagger > *:nth-child(3) { transition-delay: 160ms; }
-  .reveal-stagger > *:nth-child(4) { transition-delay: 240ms; }
-  .reveal-stagger > *:nth-child(5) { transition-delay: 320ms; }
-  .reveal-stagger > *:nth-child(6) { transition-delay: 400ms; }
+  .reveal-left {
+    opacity: 0; transform: translateX(-32px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-right {
+    opacity: 0; transform: translateX(32px);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-scale {
+    opacity: 0; transform: scale(0.96);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible, .reveal-scale.is-visible {
+    opacity: 1; transform: none;
+  }
+  .reveal-stagger > * {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s cubic-bezier(0.16,1,0.3,1), transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 80ms; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 160ms; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 240ms; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 320ms; }
+  .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 400ms; }
 }
 
 .browser-frame {
